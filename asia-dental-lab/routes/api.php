@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\Route;
 
 // Public API - Tracking
 Route::get('/orders/{orderNumber}', [OrderApiController::class, 'show']);
+Route::get('/clinics/{clinicId}/doctors', [OrderApiController::class, 'getDoctorsByClinic']);
 
 // Authenticated API
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders', [OrderApiController::class, 'index']);
     Route::get('/stats', [OrderApiController::class, 'stats']);
-    Route::get('/clinics/{clinicId}/doctors', [OrderApiController::class, 'getDoctorsByClinic']);
 });
