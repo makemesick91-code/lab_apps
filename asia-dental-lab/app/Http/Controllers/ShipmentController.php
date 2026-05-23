@@ -35,7 +35,10 @@ class ShipmentController extends Controller
             $query->where('courier', $request->courier);
         }
 
-        $shipments = $query->orderBy('created_at', 'desc')->paginate(20)->appends($request->query());
+        $shipments = $query
+            ->orderByRaw("FIELD(status, 'pending', 'in_transit', 'returned', 'delivered')")
+            ->orderBy('created_at', 'desc')
+            ->paginate(20)->appends($request->query());
         $couriers = Shipment::$courierList;
 
         return view('shipments.index', compact('shipments', 'couriers'));
